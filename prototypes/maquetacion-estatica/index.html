@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vital Gym — Maquetación Estática (Hierro y Neón)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0B0F17;
+      color: #F8FAFC;
+      overflow-x: hidden;
+      padding: 16px;
+    }
+    .shell { max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      background: #131A26;
+      border: 1px solid #243044;
+      border-bottom: 4px solid #06080D;
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .chip {
+      display: inline-block;
+      background: rgba(204, 255, 0, 0.14);
+      color: #CCFF00;
+      border: 1px solid rgba(204, 255, 0, 0.4);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+      margin-top: 12px;
+    }
+    .btn-3d {
+      background: #1C2536;
+      color: #F8FAFC;
+      border: 1px solid #2C3B54;
+      border-bottom: 4px solid #0B0F17;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary {
+      width: 100%;
+      margin-top: 14px;
+      background: #CCFF00;
+      color: #0B0F17;
+      border: none;
+      border-bottom: 4px solid #84A800;
+      border-radius: 14px;
+      padding: 14px;
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .val { font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>VITAL GYM</strong>
+        <span style="color:#38BDF8;font-size:12px;font-weight:700;">MAQUETA ESTÁTICA</span>
+      </div>
+    </header>
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h2 style="margin:0;font-size:18px;">Press Banca Plano</h2>
+        <span class="chip">+2.5 kg hoy</span>
+      </div>
+      <div class="stepper-row">
+        <button class="btn-3d" type="button">-</button>
+        <span class="val">82.5 kg</span>
+        <button class="btn-3d" type="button">+</button>
+      </div>
+      <div class="stepper-row">
+        <button class="btn-3d" type="button">-</button>
+        <span class="val">8 reps</span>
+        <button class="btn-3d" type="button">+</button>
+      </div>
+      <button class="btn-primary" type="button">Registrar Serie 1/4</button>
+    </section>
+  </main>
+</body>
+</html>

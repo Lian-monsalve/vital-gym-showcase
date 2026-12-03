@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vital Gym — Prototipo Interactivo (&lt; 3 Toques)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0B0F17;
+      color: #F8FAFC;
+      overflow-x: hidden;
+      padding: 16px;
+    }
+    .shell { max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      background: #131A26;
+      border: 1px solid #243044;
+      border-bottom: 4px solid #06080D;
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+      margin-top: 10px;
+    }
+    .btn-3d {
+      background: #1C2536;
+      color: #F8FAFC;
+      border: 1px solid #2C3B54;
+      border-bottom: 4px solid #0B0F17;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-3d:active, .btn-primary:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .btn-primary {
+      width: 100%;
+      margin-top: 14px;
+      background: #CCFF00;
+      color: #0B0F17;
+      border: none;
+      border-bottom: 4px solid #84A800;
+      border-radius: 14px;
+      padding: 14px;
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .val { font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .timer { font-size: 28px; font-weight: 900; color: #38BDF8; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Sentadilla Barra</strong>
+        <span style="color:#CCFF00;font-size:12px;font-weight:700;">+2.5 kg Sobrecarga</span>
+      </div>
+      <div class="stepper-row">
+        <button class="btn-3d" onclick="adjW(-2.5)">-</button>
+        <span class="val" id="wVal">100 kg</span>
+        <button class="btn-3d" onclick="adjW(2.5)">+</button>
+      </div>
+      <div class="stepper-row">
+        <button class="btn-3d" onclick="adjR(-1)">-</button>
+        <span class="val" id="rVal">6 reps</span>
+        <button class="btn-3d" onclick="adjR(1)">+</button>
+      </div>
+      <button class="btn-primary" onclick="logSet()">Registrar Serie (<span id="setNum">1</span>/4)</button>
+    </section>
+    <section class="card" style="display:flex;justify-content:space-between;align-items:center;">
+      <span>Descanso automático</span>
+      <span class="timer" id="timer">00:00</span>
+    </section>
+  </main>
+  <script>
+    let w = 100, r = 6, s = 1, sec = 0, iv = null;
+    function adjW(d){ w = Math.max(0, w + d); document.getElementById('wVal').textContent = w + ' kg'; }
+    function adjR(d){ r = Math.max(1, r + d); document.getElementById('rVal').textContent = r + ' reps'; }
+    function beep(){
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = 'sine'; osc.frequency.value = 880;
+        osc.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.25);
+      } catch(e){}
+    }
+    function logSet(){
+      s = s < 4 ? s + 1 : 1;
+      document.getElementById('setNum').textContent = s;
+      clearInterval(iv); sec = 90;
+      renderTimer();
+      iv = setInterval(() => {
+        sec--;
+        renderTimer();
+        if (sec <= 0) { clearInterval(iv); beep(); }
+      }, 1000);
+    }
+    function renderTimer(){
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const ss = String(sec % 60).padStart(2, '0');
+      document.getElementById('timer').textContent = m + ':' + ss;
+    }
+  </script>
+</body>
+</html>

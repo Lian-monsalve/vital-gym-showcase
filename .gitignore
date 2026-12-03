@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+.env*
+.agents/
+.antigravity/
+.gemini/
+SKILL.md
+GEMINI.md
+*.prompt.md
+transcript*.jsonl
